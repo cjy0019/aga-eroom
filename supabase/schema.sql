@@ -30,7 +30,7 @@ create table if not exists naming_results (
 create table if not exists payments (
   id uuid primary key default gen_random_uuid(),
   request_id uuid not null references naming_requests(id) on delete cascade,
-  toss_payment_key text unique,
+  kakao_tid text unique,
   amount integer not null,
   status text not null default 'pending'
     check (status in ('pending', 'paid', 'cancelled', 'failed')),

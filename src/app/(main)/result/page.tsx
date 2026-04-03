@@ -44,7 +44,19 @@ export default async function ResultPage({ searchParams }: ResultPageProps) {
     .eq('request_id', requestId)
     .single()
 
-  if (!result) notFound()
+  // 결제는 완료됐지만 AI 작명이 아직 처리 중인 경우
+  if (!result) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="text-center space-y-4 px-4">
+          <div className="text-6xl animate-pulse">🔮</div>
+          <p className="text-xl font-black text-gray-800">AI가 이름을 분석하고 있어요</p>
+          <p className="text-sm text-gray-500">조금만 기다려 주세요 ✨</p>
+          <p className="text-xs text-gray-400">이 페이지를 새로고침하면 결과를 확인할 수 있어요</p>
+        </div>
+      </div>
+    )
+  }
 
   const names = result.names as NameSuggestion[]
 
